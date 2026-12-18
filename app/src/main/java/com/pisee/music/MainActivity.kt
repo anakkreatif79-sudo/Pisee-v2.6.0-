@@ -173,7 +173,7 @@ class MainActivity : Activity() {
         controller.ensureBuiltIn(uiExtensionUri, UI_EXTENSION_ID).accept(
             { extension ->
                 Log.i(TAG, "Pisee UI extension installed")
-                connectNativeBridge(extension)
+                extension?.let { connectNativeBridge(it) }
                 installUBlockThenOpen(controller)
             },
             { error ->
@@ -225,7 +225,7 @@ class MainActivity : Activity() {
 
         controller.list().accept(
             { installedExtensions ->
-                val installedUBlock = installedExtensions.firstOrNull {
+                val installedUBlock = installedExtensions?.firstOrNull {
                     it.id == UBLOCK_EXTENSION_ID
                 }
 

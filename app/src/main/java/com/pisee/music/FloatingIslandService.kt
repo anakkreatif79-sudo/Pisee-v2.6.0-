@@ -106,7 +106,7 @@ class FloatingIslandService : Service() {
             elevation = 12 * density
         }
         val dot = TextView(this).apply {
-            text = if (playing) "♫" else "Ⅱ"
+            this.text = if (playing) "♫" else "Ⅱ"
             setTextColor(Color.rgb(250, 65, 95))
             textSize = 17f
             typeface = Typeface.DEFAULT_BOLD
